@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --auction-primary: #1e40af;
+    --auction-secondary: #7c3aed;
+    --auction-success: #059669;
+    --auction-danger: #dc2626;
+    --auction-warning: #d97706;
+  }
+}
+
+@layer utilities {
+  .auction-gradient {
+    background: linear-gradient(135deg, #1e40af 0%, #7c3aed 100%);
+  }
+  .card-shadow {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  }
+  .bid-pulse {
+    animation: bidPulse 0.6s ease-in-out;
+  }
+}
+
+@keyframes bidPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes countdown {
+  from { width: 100%; }
+  to { width: 0%; }
+}
